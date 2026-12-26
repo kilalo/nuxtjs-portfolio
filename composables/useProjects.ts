@@ -1,6 +1,10 @@
 export const useProjects = () => {
   const { t } = useI18n();
 
+  // Extra bullet points shown in the project modal (projects.<key>.more.1..n)
+  const more = (key: string, count: number): string[] =>
+    Array.from({ length: count }, (_, i) => t(`projects.${key}.more.${i + 1}`));
+
   const projects = computed(() => [
     {
       id: 10,
@@ -17,6 +21,7 @@ export const useProjects = () => {
         "GitHub Actions",
       ],
       role: t("projects.circularplace.role"),
+      more: more("circularplace", 5),
       link: "https://circularplace.fr",
       prod: true,
     },
@@ -35,6 +40,7 @@ export const useProjects = () => {
         "Apple Wallet",
       ],
       role: t("projects.capency.role"),
+      more: more("capency", 5),
       prod: true,
       link: "https://dqe.tech/capency/",
     },
@@ -57,6 +63,7 @@ export const useProjects = () => {
       date: t("projects.hguitare.date"),
       technologies: ["Laravel", "Jquery", "Stripe"],
       role: t("projects.hguitare.role"),
+      more: more("hguitare", 4),
       link: "https://www.hguitare.com/",
       prod: true,
     },
@@ -100,6 +107,7 @@ export const useProjects = () => {
       date: t("projects.sportsvillage.date"),
       technologies: ["Vue", "Nuxt", "Laravel", "Docker"],
       role: t("projects.sportsvillage.role"),
+      more: more("sportsvillage", 3),
       link: "https://sports-village.com",
       prod: true,
     },

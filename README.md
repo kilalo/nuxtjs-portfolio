@@ -8,7 +8,7 @@ Portfolio développeur web en mode one page avec scroll fluide entre les section
 - **Vue 3** - Composition API
 - **Tailwind CSS** - Framework CSS utilitaire
 - **Docker** - Conteneurisation
-- **Font Awesome** - Icônes
+- **Font Awesome** (via Nuxt Icon) - Icônes
 
 ## 📦 Installation et démarrage avec Docker
 
@@ -68,14 +68,31 @@ npm run build
 npm run preview
 ```
 
+## ✉️ Formulaire de contact
+
+L'envoi des messages utilise ces variables, à définir dans `.env` (requis par Docker Compose) :
+
+```bash
+NUXT_SMTP_HOST=
+NUXT_SMTP_PORT=587
+NUXT_SMTP_SECURE=false
+NUXT_SMTP_USER=
+NUXT_SMTP_PASS=
+NUXT_CONTACT_EMAIL=
+```
+
 ## 📁 Structure du projet
 
 ```
 .
-├── assets/          # Ressources statiques (SCSS, images)
+├── assets/          # Styles CSS et polices
+├── components/      # Composants Vue
+├── composables/     # Projets et thème
+├── i18n/            # Traductions (fr, en)
 ├── layouts/         # Layouts Vue
 ├── pages/           # Pages de l'application (index.vue en one page)
-├── plugins/         # Plugins Nuxt (Vuetify)
+├── server/api/      # Envoi du formulaire de contact
+├── error.vue        # Page d'erreur (404...)
 ├── public/          # Fichiers publics statiques
 ├── Dockerfile       # Dockerfile pour la production
 ├── Dockerfile.dev   # Dockerfile pour le développement
@@ -86,13 +103,14 @@ npm run preview
 
 1. **Accueil** - Introduction avec animation de code
 2. **Projets** - Liste des projets réalisés
-3. **Compétences** - Technologies maîtrisées
-4. **CV** - Téléchargement et lien vers CV en ligne
-5. **Contact** - Formulaire de contact
+3. **Parcours** - Expériences professionnelles
+4. **Compétences** - Technologies maîtrisées
+5. **CV** - Téléchargement et lien vers CV en ligne
+6. **Contact** - Formulaire de contact
 
 ## 📝 Notes
 
 - La navigation scrolle automatiquement vers les sections
 - Le système détecte la section visible et met à jour la navigation
 - Design responsive (mobile, tablette, desktop)
-- Thème sombre par défaut (Vuetify dark theme)
+- Thème sombre par défaut, thème clair disponible

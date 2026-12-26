@@ -2,8 +2,8 @@
   <button
     @click="toggle"
     class="theme-toggle-btn"
-    :aria-label="isDark ? 'Mode clair' : 'Mode sombre'"
-    :title="isDark ? 'Mode clair' : 'Mode sombre'"
+    :aria-label="isDark ? t('theme.light') : t('theme.dark')"
+    :title="isDark ? t('theme.light') : t('theme.dark')"
   >
     <Transition name="theme-icon" mode="out-in">
       <Icon v-if="isDark" key="sun" name="fa6-solid:sun" />
@@ -13,6 +13,7 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n()
 const { isDark, toggle } = useTheme()
 </script>
 

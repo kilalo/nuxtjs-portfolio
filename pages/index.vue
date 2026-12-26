@@ -7,7 +7,7 @@
         <!-- Badge disponible -->
         <div class="hero-badge reveal" style="--delay: 0ms">
           <span class="hero-badge__dot"></span>
-          {{ t("home.available") }}
+          {{ t("home.available") }} · {{ t("cii.badge") }}
         </div>
 
         <!-- Terminal -->
@@ -146,6 +146,8 @@
                   <Icon name="fa6-solid:lock" />{{ t("projects.private") }}
                 </span>
                 <button
+                  v-if="project.more"
+                  type="button"
                   @click="showProject(project)"
                   class="p-btn p-btn--ghost"
                 >
@@ -162,14 +164,27 @@
         <div
           v-if="selectedProject"
           @click="selectedProject = null"
+          @keydown.tab="trapFocus"
           class="modal-overlay"
         >
-          <div @click.stop class="modal-box">
-            <button @click="selectedProject = null" class="modal-close">
+          <div
+            @click.stop
+            class="modal-box"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+          >
+            <button
+              ref="modalCloseBtn"
+              type="button"
+              @click="selectedProject = null"
+              class="modal-close"
+              :aria-label="t('projects.close')"
+            >
               <Icon name="fa6-solid:xmark" />
             </button>
             <span class="modal-role">{{ selectedProject.role }}</span>
-            <h3 class="modal-title">{{ selectedProject.title }}</h3>
+            <h3 id="project-modal-title" class="modal-title">{{ selectedProject.title }}</h3>
             <p class="modal-date">{{ selectedProject.date }}</p>
             <p class="modal-desc">{{ selectedProject.description }}</p>
             <ul v-if="selectedProject.more" class="modal-more">
@@ -373,6 +388,13 @@
 
         <div class="contact-wrap scroll-reveal" style="--reveal-delay: 100ms">
           <p class="contact-desc">{{ t("contact.description") }}</p>
+          <div class="cii-card">
+            <Icon name="fa6-solid:certificate" class="cii-card__icon" />
+            <div>
+              <h3 class="cii-card__title">{{ t("cii.title") }}</h3>
+              <p class="cii-card__text">{{ t("cii.text") }}</p>
+            </div>
+          </div>
           <form @submit.prevent="submitForm" class="contact-form">
             <input
               v-model="form.website"
@@ -707,6 +729,47 @@ const sphereTags = [
 const showProject = (project: Project): void => {
   selectedProject.value = project;
 };
+
+// Modal: close with Escape, lock page scroll, keep and restore keyboard focus
+const modalCloseBtn = ref<HTMLButtonElement | null>(null);
+let modalOpener: HTMLElement | null = null;
+
+const onModalKeydown = (e: KeyboardEvent): void => {
+  if (e.key === "Escape") selectedProject.value = null;
+};
+
+const trapFocus = (e: KeyboardEvent): void => {
+  const buttons = (e.currentTarget as HTMLElement).querySelectorAll("button");
+  const first = buttons[0];
+  const last = buttons[buttons.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+};
+
+const releaseModal = (): void => {
+  document.removeEventListener("keydown", onModalKeydown);
+  document.documentElement.style.overflow = "";
+};
+
+watch(selectedProject, async (project) => {
+  if (project) {
+    modalOpener = document.activeElement as HTMLElement | null;
+    document.addEventListener("keydown", onModalKeydown);
+    document.documentElement.style.overflow = "hidden";
+    await nextTick();
+    modalCloseBtn.value?.focus();
+  } else {
+    releaseModal();
+    modalOpener?.focus({ preventScroll: true });
+  }
+});
+
+onBeforeUnmount(releaseModal);
 
 const isSubmitting = ref(false);
 
@@ -1400,6 +1463,35 @@ onMounted(async () => {
 }
 
 /* Modal */
+.cii-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  border-radius: 14px;
+  background: rgba(20, 184, 166, 0.06);
+}
+.cii-card__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 20px;
+  color: #14b8a6;
+}
+.cii-card__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+.cii-card__text {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;

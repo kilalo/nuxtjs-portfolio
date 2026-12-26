@@ -27,13 +27,27 @@
       "title": "CircularPlace",
       "role": "Lead Tech - Full Stack Developer",
       "date": "Apr. 2024 - Present",
-      "description": "Startup environment — joined a small team and set up CI/CD pipelines (GitHub Actions, Docker Swarm), designed APIs and web interfaces, integrated Stripe for payments and Zitadel for multi-tenant authentication. Code reviews and sprint planning."
+      "description": "Startup environment — joined a small team and set up CI/CD pipelines (GitHub Actions, Docker Swarm), designed APIs and web interfaces, integrated Stripe for payments and Zitadel for multi-tenant authentication. Code reviews and sprint planning.",
+      "more": {
+        "1": "CI/CD with GitHub Actions and Docker Swarm (Portainer)",
+        "2": "Stripe Connect integration",
+        "3": "Multi-tenant authentication with Zitadel",
+        "4": "Code reviews and supervision of the development team",
+        "5": "Help with sprint writing"
+      }
     },
     "capency": {
       "title": "Capency",
       "role": "Lead Tech - Full Stack Developer",
       "date": "Oct. 2022 - Dec. 2023",
-      "description": "Managed a team of 4-6 developers in an Agile environment. Integrated Google and Apple Wallet APIs to digitize loyalty cards, built web tools, CI/CD pipelines, managed servers and synchronized with Salesforce."
+      "description": "Managed a team of 4-6 developers in an Agile environment. Integrated Google and Apple Wallet APIs to digitize loyalty cards, built web tools, CI/CD pipelines, managed servers and synchronized with Salesforce.",
+      "more": {
+        "1": "Led a team of 4 to 6 developers, with daily meetings",
+        "2": "Digital loyalty cards through Google Wallet and Apple Wallet",
+        "3": "API synchronisation with Salesforce",
+        "4": "CI/CD set up with GitHub Actions",
+        "5": "Management of the project's servers"
+      }
     },
     "flit": {
       "title": "Flit Sport",
@@ -45,7 +59,13 @@
       "title": "HGuitare",
       "role": "Full-Stack Developer",
       "date": "November 2020 - June 2021",
-      "description": "Led the complete redesign and refactoring of an online guitar learning platform serving thousands of active students."
+      "description": "Led the complete redesign and refactoring of an online guitar learning platform serving thousands of active students.",
+      "more": {
+        "1": "Online course CMS designed as SaaS, for both B2B and B2C",
+        "2": "Upgrade to Laravel 8",
+        "3": "Payment flow built on the Stripe API",
+        "4": "Module integration to extend the application"
+      }
     },
     "creuch": {
       "title": "Creuch",
@@ -69,7 +89,12 @@
       "title": "Sports Village",
       "role": "Full-Stack Developer",
       "date": "July 2019 - August 2020",
-      "description": "E-commerce platform for selling sports equipment."
+      "description": "E-commerce platform for selling sports equipment.",
+      "more": {
+        "1": "RESTful API development",
+        "2": "Intranet development and maintenance",
+        "3": "System and network administration"
+      }
     },
     "imgAlt": "Screenshot of the {title} project"
   },
@@ -121,5 +146,21 @@
     "description": "Freelance full stack web developer based in Bordeaux, France, with 10+ years of experience. Vue/Nuxt, React, Laravel, NestJS, DevOps and agentic AI (LLM, RAG, MCP). Lead tech available for your projects.",
     "jobTitle": "Freelance Full Stack Developer",
     "serviceName": "Kilalo — Full stack web & AI development"
+  },
+  "theme": {
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode"
+  },
+  "error": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page does not exist or has been moved.",
+    "genericTitle": "Something went wrong",
+    "genericText": "Please try again in a moment.",
+    "back": "Back to home"
+  },
+  "cii": {
+    "badge": "CII approved",
+    "title": "Approved for the French Innovation Tax Credit (CII)",
+    "text": "Approval granted in 2025 by the French Ministry of Higher Education and Research. Eligible French clients can claim a tax credit on the innovation work I do for them."
   }
 }

@@ -4,7 +4,10 @@
     class="skill-sphere"
     @mousemove="onMouseMove"
     @mouseleave="onMouseLeave"
-    @touchmove.prevent="onTouchMove"
+    @touchstart.passive="onTouchStart"
+    @touchmove.passive="onTouchMove"
+    @touchend="onTouchEnd"
+    @touchcancel="onTouchEnd"
   >
     <span
       v-for="(tag, i) in tags"
@@ -23,12 +26,15 @@ const props = defineProps<{ tags: Tag[] }>()
 const containerRef = ref<HTMLElement | null>(null)
 const styles = ref<Record<string, string>[]>([])
 
-const R = 170
+let R = 170
 let rotX = 0.25
 let rotY = 0
 let targetX = 0.25
 let targetY = 0
 let autoRotate = true
+let idleRotation = true
+let baseY = 0
+let lastTouchX = 0
 let rafId = 0
 
 // Fibonacci sphere — répartition uniforme
@@ -56,7 +62,8 @@ const rotate = (p: { x: number; y: number; z: number }, rx: number, ry: number) 
 }
 
 const frame = () => {
-  if (autoRotate) rotY += 0.004
+  // Move the target, not the angle: easing towards a fixed target would cancel the spin
+  if (autoRotate && idleRotation) targetY += 0.004
   rotX += (targetX - rotX) * 0.06
   rotY += (targetY - rotY) * 0.06
 
@@ -90,12 +97,14 @@ const frame = () => {
 
 const onMouseMove = (e: MouseEvent) => {
   if (!containerRef.value) return
+  // Tilt relative to the current angle so the sphere does not spin back on hover
+  if (autoRotate) baseY = rotY
   autoRotate = false
   const rect = containerRef.value.getBoundingClientRect()
   const cx = rect.left + rect.width / 2
   const cy = rect.top + rect.height / 2
   targetX = -((e.clientY - cy) / (rect.height / 2)) * 0.6
-  targetY = ((e.clientX - cx) / (rect.width / 2)) * 0.8
+  targetY = baseY + ((e.clientX - cx) / (rect.width / 2)) * 0.8
 }
 
 const onMouseLeave = () => {
@@ -103,16 +112,28 @@ const onMouseLeave = () => {
   targetX = 0.25
 }
 
-const onTouchMove = (e: TouchEvent) => {
-  if (!containerRef.value || !e.touches[0]) return
-  const rect = containerRef.value.getBoundingClientRect()
-  const cx = rect.left + rect.width / 2
-  const cy = rect.top + rect.height / 2
-  targetX = -((e.touches[0].clientY - cy) / (rect.height / 2)) * 0.5
-  targetY += 0.03
+// Horizontal swipes turn the sphere; vertical ones scroll the page (touch-action: pan-y)
+const onTouchStart = (e: TouchEvent) => {
+  autoRotate = false
+  targetY = rotY
+  lastTouchX = e.touches[0]?.clientX ?? 0
 }
 
-onMounted(() => { rafId = requestAnimationFrame(frame) })
+const onTouchMove = (e: TouchEvent) => {
+  const touch = e.touches[0]
+  if (!touch) return
+  targetY += (touch.clientX - lastTouchX) * 0.01
+  lastTouchX = touch.clientX
+}
+
+const onTouchEnd = () => { autoRotate = true }
+
+onMounted(() => {
+  idleRotation = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Smaller radius in the 300px mobile container, so labels are not cut at the edges
+  if (containerRef.value && containerRef.value.clientWidth <= 300) R = 135
+  rafId = requestAnimationFrame(frame)
+})
 onUnmounted(() => { cancelAnimationFrame(rafId) })
 </script>
 
@@ -122,6 +143,7 @@ onUnmounted(() => { cancelAnimationFrame(rafId) })
   width: 400px;
   height: 400px;
   cursor: grab;
+  touch-action: pan-y;
 }
 .skill-sphere:active { cursor: grabbing; }
 

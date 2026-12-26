@@ -27,13 +27,27 @@
       "title": "CircularPlace",
       "role": "Lead Tech",
       "date": "Avr. 2024 - Aujourd'hui",
-      "description": "Startup Environment — intégré au sein d'une petite équipe, j'ai mis en place des pipelines CI/CD (GitHub Actions, Docker Swarm), conçu des APIs et interfaces web, intégré Stripe pour les paiements et Zitadel pour l'authentification multi-tenant. Supervision de l'équipe et participation aux sprints."
+      "description": "Environnement startup — intégré au sein d'une petite équipe, j'ai mis en place des pipelines CI/CD (GitHub Actions, Docker Swarm), conçu des APIs et interfaces web, intégré Stripe pour les paiements et Zitadel pour l'authentification multi-tenant. Supervision de l'équipe et participation aux sprints.",
+      "more": {
+        "1": "CI/CD avec GitHub Actions et Docker Swarm (Portainer)",
+        "2": "Intégration de Stripe Connect",
+        "3": "Authentification multi-tenant avec Zitadel",
+        "4": "Revue de code et supervision de l'équipe de développement",
+        "5": "Aide à la rédaction des sprints"
+      }
     },
     "capency": {
       "title": "Capency",
       "role": "Lead Tech",
       "date": "Oct. 2022 - Déc. 2023",
-      "description": "Management d'une équipe de 4 à 6 développeurs en Agile. Intégration des APIs Google Wallet et Apple Wallet pour dématérialiser les cartes de fidélité, développement d'outils web, pipelines CI/CD, gestion serveurs et synchronisation avec Salesforce."
+      "description": "Management d'une équipe de 4 à 6 développeurs en Agile. Intégration des APIs Google Wallet et Apple Wallet pour dématérialiser les cartes de fidélité, développement d'outils web, pipelines CI/CD, gestion serveurs et synchronisation avec Salesforce.",
+      "more": {
+        "1": "Lead d'une équipe de 4 à 6 développeurs, avec daily meetings",
+        "2": "Cartes de fidélité dématérialisées via Google Wallet et Apple Wallet",
+        "3": "Synchronisation d'API avec Salesforce",
+        "4": "Mise en place de la CI/CD avec GitHub Actions",
+        "5": "Gestion des différents serveurs"
+      }
     },
     "flit": {
       "title": "Flit Sport",
@@ -45,7 +59,13 @@
       "title": "HGuitare",
       "role": "Développeur Full-stack",
       "date": "Novembre 2020 - Juin 2021",
-      "description": "Refonte d'une web app dont la thématique principale est les cours de guitare en ligne."
+      "description": "Refonte d'une web app dont la thématique principale est les cours de guitare en ligne.",
+      "more": {
+        "1": "CMS de cours en ligne pensé pour le SaaS, en B2B comme en B2C",
+        "2": "Montée de version vers Laravel 8",
+        "3": "Tunnel de paiement avec l'API Stripe",
+        "4": "Intégration de modules pour faire évoluer l'application"
+      }
     },
     "creuch": {
       "title": "Creuch",
@@ -69,14 +89,19 @@
       "title": "Sports Village",
       "role": "Développeur Full-stack",
       "date": "Juillet 2019 - Août 2020",
-      "description": "Plateforme e-commerce de vente d'équipement sportif."
+      "description": "Plateforme e-commerce de vente d'équipement sportif.",
+      "more": {
+        "1": "Développement d'APIs RESTful",
+        "2": "Développement et maintenance de l'intranet",
+        "3": "Administration système et réseau"
+      }
     },
     "imgAlt": "Capture d'écran du projet {title}"
   },
   "experience": {
     "title": "Parcours",
     "current": "En poste",
-    "circularplace": "Startup Environment — mise en place de pipelines CI/CD (GitHub Actions, Docker Swarm), conception d'APIs et interfaces web, intégration Stripe et Zitadel (auth multi-tenant). Code reviews et supervision de l'équipe de développement.",
+    "circularplace": "Environnement startup — mise en place de pipelines CI/CD (GitHub Actions, Docker Swarm), conception d'APIs et interfaces web, intégration Stripe et Zitadel (auth multi-tenant). Code reviews et supervision de l'équipe de développement.",
     "capency": "Management d'une équipe de 4 à 6 développeurs en Agile. Intégration des APIs Google Wallet et Apple Wallet pour dématérialiser les cartes de fidélité, outils web, CI/CD, gestion serveurs et synchronisation Salesforce.",
     "tractr": "Conception et déploiement de produits digitaux pour startups et entreprises. Stack TypeScript Angular/NestJS, monorepo Nx, CI/CD AWS. Contribution au template engine CRUD Hapify.io.",
     "hmonster": "Développement d'un CMS SaaS orienté cours en ligne (B2B/B2C). Migration Laravel 8, refonte de deux sites de cours vidéo, intégration de modules et passerelle de paiement Stripe.",
@@ -121,5 +146,21 @@
     "description": "Développeur web full stack freelance à Bordeaux, 10+ ans d'expérience. Vue/Nuxt, React, Laravel, NestJS, DevOps et IA agentique (LLM, RAG, MCP). Lead tech disponible pour vos projets.",
     "jobTitle": "Développeur Full Stack Freelance",
     "serviceName": "Kilalo — Développement web full stack & IA"
+  },
+  "theme": {
+    "light": "Passer en mode clair",
+    "dark": "Passer en mode sombre"
+  },
+  "error": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Cette page n'existe pas ou a été déplacée.",
+    "genericTitle": "Une erreur est survenue",
+    "genericText": "Réessayez dans quelques instants.",
+    "back": "Retour à l'accueil"
+  },
+  "cii": {
+    "badge": "Agréé CII",
+    "title": "Agréé Crédit d'Impôt Innovation (CII)",
+    "text": "Agrément délivré en 2025 par le Ministère de l'Enseignement Supérieur et de la Recherche. Mes clients éligibles peuvent bénéficier d'un crédit d'impôt sur les prestations d'innovation que je réalise pour eux."
   }
 }

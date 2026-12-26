@@ -319,6 +319,12 @@ html.light-mode .tl-badge--type {
 }
 
 /* ---------- Resume ---------- */
+html.light-mode .cii-card__title {
+  color: #0f172a;
+}
+html.light-mode .cii-card__text {
+  color: #475569;
+}
 html.light-mode .resume-card {
   background: rgba(255, 255, 255, 0.85) !important;
   border-color: rgba(15, 23, 42, 0.08) !important;
